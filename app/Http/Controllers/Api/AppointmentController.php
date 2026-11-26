@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class AppointmentController extends Controller
 {
-    // GET /api/appointments
+    // GET appointments
     public function index()
     {
         $appointments = Appointment::with([
@@ -22,7 +22,7 @@ class AppointmentController extends Controller
         ], 200);
     }
 
-    // POST /api/appointments
+    // POST appointments
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -51,7 +51,7 @@ class AppointmentController extends Controller
         ], 201);
     }
 
-    // GET /api/appointments/{id}
+    // GET appointments by id
     public function show(string $id)
     {
         $appointment = Appointment::with([
@@ -72,7 +72,7 @@ class AppointmentController extends Controller
         ], 200);
     }
 
-    // PUT/PATCH /api/appointments/{id}
+    // PUT/PATCH appointments by id
     public function update(Request $request, string $id)
     {
         $appointment = Appointment::find($id);

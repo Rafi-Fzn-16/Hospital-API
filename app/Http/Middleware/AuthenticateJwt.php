@@ -63,7 +63,7 @@ class AuthenticateJwt
         if (!$user) {
             return response()->json([
                 'error' => 'Unauthorized',
-                'message' => 'Pengguna tidak ditemukan.',
+                'message' => 'Akun tidak ditemukan.',
             ], 401);
         }
 
